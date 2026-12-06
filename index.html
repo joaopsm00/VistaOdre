@@ -1,75 +1,537 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vista Odre — Vinho Novo, Vestes Novas</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-    <style>
-        body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: #faf9f6;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Odre — streetwear cristão. Malha pesada, corte largo e só a marca no peito. Coleção 01 em breve.">
+<title>Odre — arara 3D</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<style>
+/*
+VOICE: editorial de moda, silencioso e caro; o produto fala.
+IDEA: um filme de estúdio: arara cromada, peças balançando, luz suave de softbox.
+PICTURE: cena 3D em tempo real ocupando a tela, título gigante atrás das peças.
+COLOUR and TYPE: cinza de estúdio, preto quente, vinho como cor de assinatura. Archivo expandida + Plus Jakarta + gótica da marca.
+LAYOUT: hero em tela cheia; manifesto em faixa vinho; grade da coleção; chamada final; rodapé.
+*/
+:root{--ink:#17110f;--soft:#5d514c;--wine:#4a1712;--wine2:#2d0d0a;--paper:#ece9e5;--line:rgba(23,17,15,.14)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 'Plus Jakarta Sans',system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.disp{font-family:'Archivo',sans-serif;font-stretch:125%;font-weight:900;letter-spacing:-.03em;line-height:.9}
+.wrap{max-width:1360px;margin:0 auto;padding-inline:max(3.2vw,18px)}
+
+/* hero */
+.hero{position:relative;height:100svh;min-height:680px;overflow:hidden;
+  background:radial-gradient(85% 70% at 50% 40%,#f5f3f0 0%,#e8e4df 45%,#d4cfc9 78%,#c6c0b9 100%)}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:4;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.word{position:absolute;left:0;right:0;top:24%;z-index:1;margin:0;text-align:center;pointer-events:none;user-select:none;font-size:clamp(28px,9.2vw,200px);color:#1b1412;white-space:nowrap}
+canvas#stage{position:absolute;inset:0;width:100%;height:100%;z-index:2;display:block;touch-action:pan-y;cursor:grab;outline:none}
+canvas#stage:active{cursor:grabbing}
+.top{position:absolute;top:0;left:0;right:0;z-index:5;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:16px;padding:18px max(3.2vw,18px)}
+.top nav{display:flex;gap:22px;font:800 12px/1 'Archivo',sans-serif;font-stretch:112%;letter-spacing:.03em}
+.top nav a{text-decoration:none;padding:10px 0}
+.top nav a:hover{color:var(--wine)}
+.logo{display:block;line-height:0;text-decoration:none}.logo img{display:block;height:44px;width:auto}
+.pill{justify-self:end;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:99px;border:1px solid rgba(23,17,15,.25);font-size:13px;font-weight:600;text-decoration:none;background:rgba(255,255,255,.25);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.pill i{width:7px;height:7px;border-radius:50%;background:#8a2b1f;box-shadow:0 0 0 4px rgba(138,43,31,.15)}
+.side{position:absolute;left:max(3.2vw,18px);bottom:30px;z-index:5;width:min(330px,30vw)}
+.side small{display:block;font-size:12px;font-weight:600;color:var(--soft);letter-spacing:.02em}
+.side h2{margin:8px 0 4px;font-size:clamp(30px,3vw,46px);transition:opacity .35s,transform .35s}
+.side h2.swap{opacity:0;transform:translateY(10px)}
+.side p{margin:0 0 18px;font-size:14px;color:var(--soft)}
+.ctl{display:flex;align-items:center;gap:8px}
+.round{width:46px;height:46px;border-radius:50%;border:1px solid rgba(23,17,15,.28);background:rgba(255,255,255,.3);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:background .2s,transform .2s;flex:none}
+.round:hover{background:rgba(255,255,255,.7)}.round:active{transform:scale(.94)}
+.prog{display:flex;gap:5px;margin-left:8px;flex:1}
+.prog button{flex:1;height:24px;padding:0;border:0;background:none;cursor:pointer;display:grid;align-items:center}
+.prog i{display:block;height:2px;background:rgba(23,17,15,.18);overflow:hidden;border-radius:2px}
+.prog i b{display:block;height:100%;width:0;background:var(--ink)}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 24px;border-radius:99px;background:var(--wine);color:#f6eee6;text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap;transition:background .2s}
+.cta:hover{background:#6a221a}
+.hero .cta{position:absolute;right:max(3.2vw,18px);bottom:30px;z-index:5}
+.scroll{position:absolute;right:max(3.2vw,18px);bottom:100px;z-index:5;font-size:12px;color:var(--soft);text-decoration:none;writing-mode:vertical-rl;letter-spacing:.08em}
+button:focus-visible,a:focus-visible,canvas:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
+.load{position:absolute;inset:0;z-index:6;display:grid;place-items:center;font:600 13px 'Plus Jakarta Sans',sans-serif;color:var(--soft);transition:opacity .6s;pointer-events:none}
+.load.done{opacity:0}
+
+/* manifesto */
+.mani{background:var(--wine2);color:#efe4d8;padding:clamp(72px,10vw,150px) 0}
+.mani .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:48px}
+.mani .k img{display:block;width:clamp(110px,14vw,210px);height:auto}
+.mani blockquote{margin:0;font-size:clamp(24px,2.6vw,38px);line-height:1.25;font-weight:500;letter-spacing:-.01em;text-wrap:balance}
+.mani blockquote em{font-style:normal;color:#e6b79c}
+.mani cite{display:block;margin-top:24px;font-style:normal;font-size:14px;color:#b99a8b}
+.mani .lead{margin:40px 0 0;max-width:56ch;font-size:17px;color:#d8c4b6}
+
+/* coleção */
+.col{padding:clamp(72px,9vw,130px) 0 clamp(48px,6vw,90px)}
+.col-h{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:36px}
+.col-h h2{margin:0;font-size:clamp(40px,6vw,96px)}
+.col-h p{margin:0;max-width:36ch;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{appearance:none;border:0;padding:0;background:none;text-align:left;cursor:pointer;color:inherit;font:inherit}
+.card .ph{aspect-ratio:4/5;border-radius:6px;background:radial-gradient(80% 70% at 50% 40%,#f4f2ef,#dcd7d1);display:grid;place-items:center;overflow:hidden}
+.card img{width:74%;height:auto;transition:transform .6s cubic-bezier(.2,.7,.2,1);filter:drop-shadow(0 18px 18px rgba(40,22,16,.18))}
+.card:hover img{transform:translateY(-6px) scale(1.03)}
+.card .row{display:flex;justify-content:space-between;gap:12px;padding:14px 2px 0}
+.card b{font-size:16px}
+.card span{font-size:14px;color:var(--soft)}
+
+/* chamada final */
+.join{border-top:1px solid var(--line)}
+.join .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px;align-items:end;padding-block:clamp(64px,8vw,120px)}
+.join h2{margin:0;font-size:clamp(40px,6.4vw,104px)}
+.join p{margin:0 0 22px;color:var(--soft);max-width:40ch}
+.sign{display:flex;gap:8px;flex-wrap:wrap}
+.sign input{flex:1 1 220px;height:52px;padding:0 20px;border-radius:99px;border:1px solid rgba(23,17,15,.25);background:#fff;font:inherit;font-size:15px;color:var(--ink)}
+.sign input:focus-visible{outline:2px solid var(--wine);outline-offset:2px}
+.sign .cta{border:0;cursor:pointer;font-family:inherit}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+footer{background:#17110f;color:#bdb2ab;font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-block:26px}
+footer .logo img{height:30px}
+
+@media(max-width:860px){
+  .top{grid-template-columns:auto minmax(0,1fr)}
+  .top nav{display:none}
+  .word{top:11.5%}
+  .side{width:auto;right:max(3.2vw,18px);bottom:96px}
+  .side p{margin-bottom:14px}
+  .hero .cta{left:max(3.2vw,18px);right:max(3.2vw,18px);bottom:22px}
+  .scroll{display:none}
+  .mani .wrap,.join .wrap{grid-template-columns:minmax(0,1fr);gap:24px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .card .row{flex-direction:column;gap:0;padding-top:10px}
+}
+</style>
 </head>
-<body class="text-[#3b140f] min-h-screen flex flex-col justify-between selection:bg-[#3b140f] selection:text-white">
+<body>
+<section class="hero" aria-label="Coleção 01">
+  <div class="top">
+    <nav aria-label="Seções"><a href="#manifesto">MANIFESTO</a><a href="#colecao">COLEÇÃO 01</a><a href="#lista">LISTA</a></nav>
+    <a class="logo" href="/"><img src="img/logo.png" alt="Odre" width="110" height="52"></a>
+    <a class="pill" href="#lista"><i></i>Em breve</a>
+  </div>
+  <h1 class="word disp">VESTES NOVAS</h1>
+  <canvas id="stage" tabindex="0" aria-label="Arara 3D com as camisetas. Arraste para o lado ou use as setas do teclado."></canvas>
+  <div class="load" id="load">Carregando peças…</div>
+  <div class="side" aria-live="polite">
+    <small><span id="count">01 / 06</span> · Coleção 01</small>
+    <h2 class="disp" id="name">Vinho</h2>
+    <p id="color">Oversized · O no peito</p>
+    <div class="ctl">
+      <button class="round" id="prev" type="button" aria-label="Camiseta anterior"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="round" id="play" type="button" aria-label="Pausar"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" id="playIcon"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
+      <button class="round" id="next" type="button" aria-label="Próxima camiseta"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      <div class="prog" id="prog" role="group" aria-label="Escolher camiseta"></div>
+    </div>
+  </div>
+  <a class="scroll" href="#manifesto">ROLE ↓</a>
+  <a class="cta" href="#lista">Avise-me no lançamento <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</section>
 
-    <!-- Topo / Header Minimalista com linha fina -->
-    <header class="w-full max-w-7xl mx-auto px-8 py-6 flex justify-between items-center border-b border-neutral-200">
-        <div class="flex items-center gap-3">
-            <img src="logo.png" alt="Odre" class="h-9 object-contain">
-        </div>
-        <a href="https://instagram.com/vistaodre" target="_blank" class="text-[11px] tracking-[0.25em] uppercase text-neutral-400 hover:text-[#3b140f] transition-all">
-            @vistaodre
-        </a>
-    </header>
+<section class="mani" id="manifesto">
+  <div class="wrap">
+    <div class="k" aria-hidden="true"><img src="img/icone-light.png" alt=""></div>
+    <div>
+      <blockquote>“Ninguém põe vinho novo em odres velhos; do contrário, o vinho romperá os odres; e tanto se perde o vinho como os odres. <em>Mas põe-se vinho novo em odres novos.</em>”<cite>Marcos 2:22</cite></blockquote>
+      <p class="lead">Odre é streetwear cristão. Malha pesada, corte largo e só a marca no peito. O resto, quem diz é você.</p>
+    </div>
+  </div>
+</section>
 
-    <!-- Conteúdo Principal com melhor aproveitamento de espaço -->
-    <main class="w-full max-w-2xl mx-auto px-6 text-center my-auto py-10">
-        <!-- Logo Central -->
-        <div class="mb-8 flex justify-center">
-            <div class="w-36 md:w-44 flex items-center justify-center p-2 transition-transform duration-700 hover:scale-105">
-                <img src="logo.png" alt="Odre Logo" class="w-full h-full object-contain">
-            </div>
-        </div>
+<section class="col" id="colecao">
+  <div class="wrap">
+    <div class="col-h">
+      <h2 class="disp">Coleção 01</h2>
+      <p>Uma camiseta, seis cores. Toque em uma para ver na arara.</p>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
 
-        <span class="inline-block text-[10px] uppercase tracking-[0.4em] text-neutral-400 mb-3 font-medium">Em breve</span>
-        <h1 class="text-3xl md:text-5xl font-light tracking-tight mb-5 text-[#3b140f]">
-            Vinho novo, vestes novas.
-        </h1>
-        <p class="text-neutral-600 text-sm md:text-base font-light leading-relaxed mb-5 max-w-lg mx-auto">
-            Mais do que tecido: uma mensagem viva para ser vestida e anunciada por onde você for.
-        </p>
-        <p class="text-neutral-400 text-xs tracking-wider italic mb-10 font-light">
-            "E ninguém deita vinho novo em odres velhos..." — Mc 2:22
-        </p>
+<section class="join" id="lista">
+  <div class="wrap">
+    <h2 class="disp">Seja o primeiro a vestir.</h2>
+    <div>
+      <p>A Coleção 01 sai em breve. Deixe seu e-mail e fique sabendo antes de todo mundo.</p>
+      <form class="sign" action="https://formspree.io/f/xoevwynq" method="POST"><label class="sr" for="em">Seu e-mail</label><input id="em" type="email" name="email" required placeholder="seu@email.com" autocomplete="email"><button class="cta" type="submit">Entrar na lista <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
+    </div>
+  </div>
+</section>
 
-        <!-- Formulário -->
-        <form action="https://formspree.io/f/xoevwynq" method="POST" class="flex flex-col sm:flex-row gap-2 justify-center max-w-lg mx-auto">
-            <input 
-                type="email" 
-                name="email"
-                required 
-                placeholder="Insira o seu melhor e-mail" 
-                class="bg-white border border-neutral-200 text-sm px-5 py-3.5 focus:outline-none focus:border-[#3b140f] text-[#3b140f] placeholder-neutral-400 flex-1 transition-all shadow-sm"
-            >
-            <button 
-                type="submit" 
-                class="bg-[#3b140f] text-white text-[11px] uppercase tracking-[0.2em] font-medium px-7 py-3.5 hover:bg-neutral-900 transition-all shadow-sm cursor-pointer"
-            >
-                Notificar-me
-            </button>
-        </form>
-    </main>
+<footer>
+  <div class="wrap">
+    <span class="logo"><img src="img/logo-light.png" alt="Odre" width="76" height="36"></span>
+    <span>Vinho novo. Vestes novas.</span>
+    <a href="https://www.instagram.com/vistaodre/">@vistaodre</a>
+  </div>
+</footer>
 
-    <!-- Rodapé -->
-    <footer class="w-full max-w-7xl mx-auto px-8 py-8 text-center text-[11px] text-neutral-400 tracking-[0.2em] uppercase font-light border-t border-neutral-100">
-        &copy; 2026 Vista Odre. Todos os direitos reservados.
-    </footer>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
+const SHIRTS = [
+  { img: 'img/s1.webp', name: 'Vinho', color: 'Oversized · O no peito' },
+  { img: 'img/s2.webp', name: 'Preto', color: 'Oversized · O no peito' },
+  { img: 'img/s3.webp', name: 'Off-white', color: 'Oversized · O no peito' },
+  { img: 'img/s4.webp', name: 'Areia', color: 'Oversized · O no peito' },
+  { img: 'img/s5.webp', name: 'Cinza', color: 'Oversized · O no peito' },
+  { img: 'img/s6.webp', name: 'Café', color: 'Oversized · O no peito' }
+];
+const N = SHIRTS.length;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const calm = reduce ? 0.5 : 1; // reduced motion: softer ambient motion, transitions kept
+const $ = (id) => document.getElementById(id);
+const canvas = $('stage');
+
+/* ---------- UI ---------- */
+const prog = $('prog');
+SHIRTS.forEach((s, i) => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.setAttribute('aria-label', s.name);
+  b.innerHTML = '<i><b></b></i>';
+  b.addEventListener('click', () => pick(i));
+  prog.appendChild(b);
+});
+const bars = [...prog.querySelectorAll('b')];
+const grid = $('grid');
+SHIRTS.forEach((s, i) => {
+  const b = document.createElement('button');
+  b.className = 'card'; b.type = 'button';
+  b.innerHTML = '<div class="ph"><img alt=""></div><div class="row"><b></b><span></span></div>';
+  b.querySelector('img').src = s.img;
+  b.querySelector('img').alt = 'Camiseta oversized ' + s.name.toLowerCase() + ' com o O da Odre no peito';
+  b.querySelector('b').textContent = s.name;
+  b.querySelector('span').textContent = s.color;
+  b.addEventListener('click', () => { pick(i); scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); });
+  grid.appendChild(b);
+});
+
+/* ---------- renderer / scene ---------- */
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+} catch (e) {
+  $('load').textContent = 'Seu navegador não abriu o 3D.';
+  throw e;
+}
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 0.9;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.VSMShadowMap;
+
+const scene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.55;
+
+const camera = new THREE.PerspectiveCamera(26, 1, 0.1, 100);
+const LOOK = new THREE.Vector3(0, -0.15, 0);
+
+scene.add(new THREE.HemisphereLight(0xffffff, 0xcfc6bd, 0.95));
+const key = new THREE.DirectionalLight(0xfff6ec, 2.1);
+key.position.set(-3.5, 5.5, 7);
+key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048);
+key.shadow.camera.left = -9; key.shadow.camera.right = 9;
+key.shadow.camera.top = 6; key.shadow.camera.bottom = -6;
+key.shadow.camera.near = 1; key.shadow.camera.far = 25;
+key.shadow.radius = 14; key.shadow.blurSamples = 20;
+key.shadow.bias = -0.0004;
+scene.add(key);
+const rim = new THREE.DirectionalLight(0xffffff, 0.7);
+rim.position.set(5, 3, -4);
+scene.add(rim);
+
+// wall that only shows shadows (the studio backdrop is CSS behind the canvas)
+const wall = new THREE.Mesh(new THREE.PlaneGeometry(60, 30), new THREE.ShadowMaterial({ opacity: 0.13, color: 0x2a1a14 }));
+wall.position.set(0, 0, -1.6);
+wall.receiveShadow = true;
+scene.add(wall);
+
+/* rail: brushed chrome tube with end brackets reaching up out of frame */
+const RAIL_Y = 2.05;
+const chrome = new THREE.MeshStandardMaterial({ color: 0xd9d9d9, metalness: 1, roughness: 0.16 });
+const rail = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 40, 40), chrome);
+rail.rotation.z = Math.PI / 2;
+rail.position.y = RAIL_Y;
+rail.castShadow = true;
+scene.add(rail);
+
+/* hook geometry: wire wrapped over the rail, shank down to the hanger */
+function hookGeometry() {
+  const R = 0.085, cy = 0.05 - (R - 0.014);
+  const pts = [];
+  for (let k = 0; k <= 14; k++) pts.push(new THREE.Vector3(0, -0.36 + (k / 14) * (0.36 - R + cy), 0));
+  for (let k = 1; k <= 48; k++) {
+    const a = -Math.PI / 2 + (k / 48) * (Math.PI * 1.62);
+    pts.push(new THREE.Vector3(0, cy + Math.sin(a) * R, Math.cos(a) * R));
+  }
+  const curve = new THREE.CatmullRomCurve3(pts);
+  const g = new THREE.TubeGeometry(curve, 120, 0.014, 14, false);
+  const tip = new THREE.SphereGeometry(0.019, 16, 12);
+  const end = pts[pts.length - 1];
+  tip.translate(end.x, end.y, end.z);
+  return [g, tip];
+}
+const [hookG, tipG] = hookGeometry();
+
+/* ---------- cloth shader (shared by color + shadow materials) ---------- */
+const CLOTH = /* glsl */`
+uniform float uTime; uniform float uPhase; uniform float uTop; uniform float uH; uniform float uW; uniform float uWind; uniform float uGust;
+vec3 clothOff(vec2 p){
+  float ny = clamp((uTop - p.y) / uH, 0.0, 1.0);
+  float nx = clamp(p.x / (uW * 0.5), -1.0, 1.0);
+  float body = 0.11 * uW * (1.0 - nx * nx) * smoothstep(0.15, 0.4, ny) * (1.0 - 0.35 * ny);
+  float hang = pow(max(ny - 0.14, 0.0) / 0.86, 1.35);
+  float w = uWind + uGust;
+  float wave = hang * (0.085 * sin(p.x * 2.2 + uTime * 1.25 + uPhase) * cos(p.y * 1.6 - uTime * 1.05 + uPhase * 0.7)
+             + 0.04 * sin(p.y * 3.6 + p.x * 1.3 + uTime * 1.8 + uPhase)) * w;
+  float sway = pow(max(ny - 0.14, 0.0) / 0.86, 2.0) * (0.05 * sin(uTime * 1.1 + uPhase) * w + 0.09 * uGust * sin(p.y * 1.4 + uTime * 3.0));
+  return vec3(sway, 0.0, body + wave);
+}
+vec3 clothNormal(vec2 p){
+  float e = 0.012;
+  vec3 tx = vec3(2.0 * e, 0.0, 0.0) + clothOff(p + vec2(e, 0.0)) - clothOff(p - vec2(e, 0.0));
+  vec3 ty = vec3(0.0, 2.0 * e, 0.0) + clothOff(p + vec2(0.0, e)) - clothOff(p - vec2(0.0, e));
+  return normalize(cross(tx, ty));
+}`;
+function patchVertex(shader, u) {
+  Object.assign(shader.uniforms, u);
+  shader.vertexShader = shader.vertexShader
+    .replace('#include <common>', '#include <common>\n' + CLOTH)
+    .replace('#include <beginnormal_vertex>', 'vec3 objectNormal = clothNormal(position.xy);\n#ifdef USE_TANGENT\nvec3 objectTangent = vec3(tangent.xyz);\n#endif')
+    .replace('#include <begin_vertex>', 'vec3 transformed = position + clothOff(position.xy);');
+}
+
+/* ---------- shirts ---------- */
+const loader = new THREE.TextureLoader();
+const maxAniso = renderer.capabilities.getMaxAnisotropy();
+const PX = 3.6 / 1100;       // world units per source pixel (center shirt ≈ 2.95 wide)
+const OVER = 1.0;           // a touch boxier: oversized drape
+const items = [];
+let loaded = 0;
+
+SHIRTS.forEach((s, i) => {
+  const group = new THREE.Group();
+  const hook = new THREE.Mesh(hookG, chrome); hook.castShadow = true;
+  const tip = new THREE.Mesh(tipG, chrome); tip.castShadow = true;
+  scene.add(group);
+  const it = { group, mesh: null, mat: null, a: 0, av: 0, yaw: 0, phase: i * 1.7 + 0.4, u: null, blur: { value: 0 } };
+  items.push(it);
+
+  loader.load(s.img, (tex) => {
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = maxAniso;
+    const w = tex.image.width * PX * OVER, h = tex.image.height * PX;
+    const geo = new THREE.PlaneGeometry(w, h, 48, 60);
+    const u = {
+      uTime: { value: 0 }, uPhase: { value: it.phase }, uTop: { value: h / 2 },
+      uH: { value: h }, uW: { value: w }, uWind: { value: 1 }, uGust: { value: 0 }
+    };
+    const cv = document.createElement('canvas');
+    cv.width = tex.image.width; cv.height = tex.image.height;
+    const cx = cv.getContext('2d');
+    cx.filter = 'blur(' + Math.round(tex.image.width / 110) + 'px)';
+    cx.drawImage(tex.image, 0, 0);
+    const soft = new THREE.CanvasTexture(cv);
+    soft.colorSpace = THREE.SRGBColorSpace;
+    const mat = new THREE.MeshBasicMaterial({ map: tex, side: THREE.DoubleSide, transparent: true, alphaTest: 0.02, depthWrite: false });
+    mat.onBeforeCompile = (sh) => {
+      Object.assign(sh.uniforms, u);
+      sh.vertexShader = 'varying float vShade;\n' + sh.vertexShader
+        .replace('#include <common>', '#include <common>\n' + CLOTH)
+        .replace('#include <begin_vertex>', 'vec3 transformed = position + clothOff(position.xy);\nvec3 cn = normalize(normalMatrix * clothNormal(position.xy));\nfloat ld = dot(cn, normalize(vec3(-0.45, 0.35, 0.82)));\nvShade = 1.0 + 1.1 * (ld - 0.93) + 0.06 * cn.y;');
+      sh.uniforms.uBlur = it.blur;
+      sh.uniforms.uSoft = { value: soft };
+      sh.fragmentShader = 'uniform float uBlur;\nuniform sampler2D uSoft;\nvarying float vShade;\n' + sh.fragmentShader.replace('#include <map_fragment>',
+        '#ifdef USE_MAP\n vec4 sampledDiffuseColor = mix( texture2D( map, vMapUv ), texture2D( uSoft, vMapUv ), uBlur );\n diffuseColor *= sampledDiffuseColor;\n diffuseColor.rgb *= clamp(vShade, 0.6, 1.15);\n#endif');
+    };
+    const depth = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: tex, alphaTest: 0.5, side: THREE.DoubleSide });
+    depth.onBeforeCompile = (sh) => patchVertex(sh, u);
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.customDepthMaterial = depth;
+    mesh.castShadow = true;
+    mesh.position.y = 0.075 - h / 2;
+    mesh.userData.index = i;
+    group.add(mesh);
+    Object.assign(it, { mesh, mat, u });
+    if (++loaded === N) { $('load').classList.add('done'); }
+  });
+});
+
+/* ---------- layout ---------- */
+function fit() {
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  const narrow = camera.aspect < 0.9;
+  const viewH = narrow ? Math.max(7.4, 5.0 / camera.aspect) : Math.max(7.5, 8.2 / camera.aspect);
+  LOOK.y = RAIL_Y - viewH * (0.5 - (narrow ? 0.2 : 0.14));
+  camera.userData.dist = viewH / 2 / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+  camera.updateProjectionMatrix();
+}
+new ResizeObserver(fit).observe(canvas);
+fit();
+
+const SPACE = 0.66;    // center → first side, in shirt widths
+const STACK = 0.24;     // gap between stacked shirts
+const W0 = 3.55;
+function slot(off) {
+  const ab = Math.abs(off), sg = Math.sign(off);
+  const x = (ab <= 1 ? ab * SPACE : SPACE + (ab - 1) * STACK) * W0 * sg;
+  const yaw = sg * (Math.min(ab, 1) * 0.72 + Math.max(0, Math.min(ab, 3) - 1) * 0.1);
+  return { x, yaw, ab };
+}
+
+/* ---------- motion state ---------- */
+let rot = 0, vel = 0, target = 0, prevVel = 0;
+let playing = true, idleAt = performance.now(), dwell = 5200;
+let drag = null;
+let active = -1;
+
+function go(d) { target = Math.round(target) + d; idleAt = performance.now(); }
+function pick(i) {
+  const cur = ((Math.round(target) % N) + N) % N;
+  let d = ((i - cur) % N + N) % N; if (d > N / 2) d -= N;
+  go(d);
+}
+$('prev').onclick = () => go(-1);
+$('next').onclick = () => go(1);
+$('play').onclick = () => {
+  playing = !playing; idleAt = performance.now();
+  $('play').setAttribute('aria-label', playing ? 'Pausar' : 'Tocar');
+  $('playIcon').innerHTML = playing ? '<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>' : '<path d="M8 5v14l11-7z"/>';
+};
+canvas.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
+  if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
+});
+
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+function pxPerItem() { return SPACE * W0 * canvas.clientHeight / (2 * camera.userData.dist * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))); }
+canvas.addEventListener('pointerdown', (e) => {
+  drag = { x: e.clientX, y: e.clientY, r: rot, t: performance.now(), moved: false, lastX: e.clientX, lastT: performance.now(), v: 0 };
+  canvas.setPointerCapture(e.pointerId);
+});
+canvas.addEventListener('pointermove', (e) => {
+  const k = 0.5;
+  mouse.x += ((e.clientX / innerWidth) * 2 - 1 - mouse.x) * k;
+  mouse.y += ((e.clientY / innerHeight) * 2 - 1 - mouse.y) * k;
+  if (!drag) return;
+  const dx = e.clientX - drag.x;
+  if (Math.abs(dx) > 6) drag.moved = true;
+  if (!drag.moved) return;
+  const now = performance.now();
+  const nr = drag.r - dx / pxPerItem();
+  const dt = Math.max(1, now - drag.lastT) / 1000;
+  drag.v = -(e.clientX - drag.lastX) / pxPerItem() / dt;
+  drag.lastX = e.clientX; drag.lastT = now;
+  vel = (nr - rot) / Math.max(dt, 1 / 120);
+  rot = nr; target = nr;
+});
+function endDrag(e) {
+  if (!drag) return;
+  const d = drag; drag = null; idleAt = performance.now();
+  if (d.moved) {
+    target = Math.round(rot + Math.max(-1.5, Math.min(1.5, d.v * 0.18)));
+  } else {
+    const r = canvas.getBoundingClientRect();
+    ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+    ray.setFromCamera(ndc, camera);
+    const hit = ray.intersectObjects(items.filter((x) => x.mesh).map((x) => x.mesh))[0];
+    if (hit) pick(hit.object.userData.index);
+  }
+}
+canvas.addEventListener('pointerup', endDrag);
+canvas.addEventListener('pointercancel', endDrag);
+const mouse = { x: 0, y: 0 }, cam = { x: 0, y: 0 };
+
+function setActive(i) {
+  if (i === active) return;
+  active = i;
+  const s = SHIRTS[i];
+  const h2 = $('name');
+  h2.classList.add('swap');
+  setTimeout(() => { h2.textContent = s.name; $('color').textContent = s.color; h2.classList.remove('swap'); }, 220);
+  $('count').textContent = String(i + 1).padStart(2, '0') + ' / ' + String(N).padStart(2, '0');
+  bars.forEach((b, k) => { b.style.width = k < i ? '100%' : '0'; });
+}
+
+/* ---------- loop ---------- */
+const clock = new THREE.Clock();
+let t = 0;
+function frame() {
+  const dt = Math.min(clock.getDelta(), 1 / 30);
+  t += dt;
+  const now = performance.now();
+
+  if (playing && !drag && now - idleAt > dwell) go(1);
+
+  if (!drag) {
+    const k = 22, c = 2 * Math.sqrt(k) * 0.92;
+    const acc = k * (target - rot) - c * vel;
+    vel += acc * dt; rot += vel * dt;
+  }
+  const rotAcc = (vel - prevVel) / Math.max(dt, 1e-3);
+  prevVel = vel;
+
+  const idx = ((Math.round(rot) % N) + N) % N;
+  setActive(idx);
+  const p = playing && !drag ? Math.min(1, (now - idleAt) / dwell) : (now - idleAt < 50 ? 0 : null);
+  if (p !== null) bars[idx].style.width = (p * 100).toFixed(1) + '%';
+
+  items.forEach((it, i) => {
+    let off = i - rot;
+    off = ((off + N / 2) % N + N) % N - N / 2;
+    const { x, yaw, ab } = slot(off);
+    // pendulum: pivot acceleration drives the swing, damped spring brings it home
+    const drive = Math.max(-40, Math.min(40, rotAcc)) * 0.02 * (1 - Math.min(ab, 2) * 0.25);
+    const breeze = calm * 0.035 * Math.sin(t * 0.8 + it.phase) + calm * 0.012 * Math.sin(t * 2.1 + it.phase * 2.1);
+    it.av += (-34 * (it.a - breeze) - 3.2 * it.av + drive * 60) * dt;
+    it.a += it.av * dt;
+    it.a = Math.max(-0.3, Math.min(0.3, it.a));
+    it.yaw += (yaw - it.yaw) * Math.min(1, dt * 14);
+    const wob = calm * (0.14 * Math.sin(t * 0.6 + it.phase) + 0.04 * Math.sin(t * 1.3 + it.phase));
+    const sc = 1.14 - Math.min(ab, 1) * 0.26 - Math.max(0, Math.min(ab, 2) - 1) * 0.06;
+    it.group.scale.setScalar(sc);
+    it.group.position.set(x, RAIL_Y, 0);
+    it.group.rotation.set(0, it.yaw + wob * (1 - Math.min(ab, 1)), it.a);
+    const fade = Math.max(0, Math.min(1, 1 - (ab - 2.25) / 0.5));
+    it.group.visible = fade > 0.01;
+    if (it.mat) {
+      const shade = 1 - Math.min(ab, 1) * 0.16 - Math.max(0, Math.min(ab, 2) - 1) * 0.1;
+      it.mat.color.setScalar(shade);
+      it.mat.opacity = fade;
+      it.blur.value = Math.min(1, Math.min(ab, 1) * 0.7 + Math.max(0, ab - 1) * 0.3);
+      it.mesh.renderOrder = Math.round(10 - ab * 3);
+      it.u.uTime.value = t;
+      it.u.uWind.value = 0.35 + 0.65 * (1 - Math.min(ab, 1));
+      it.u.uGust.value = Math.min(1.6, Math.abs(it.av) * 1.4 + Math.abs(vel) * 0.35);
+    }
+  });
+
+  // slow camera drift + gentle parallax, like a handheld shot on a slider
+  const d = camera.userData.dist;
+  cam.x += (calm * Math.sin(t * 0.13) * 0.35 + mouse.x * 0.35 - cam.x) * 0.04;
+  cam.y += (calm * Math.sin(t * 0.09) * 0.08 - mouse.y * 0.18 - cam.y) * 0.04;
+  camera.position.set(cam.x, LOOK.y + 0.5 + cam.y, d);
+  camera.lookAt(LOOK);
+  renderer.render(scene, camera);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
 </body>
 </html>
