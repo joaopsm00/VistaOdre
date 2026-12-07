@@ -1,0 +1,2 @@
+export { ACESFilmicToneMapping,CanvasTexture,CatmullRomCurve3,Clock,CylinderGeometry,DirectionalLight,DoubleSide,Group,HemisphereLight,MathUtils,Mesh,MeshBasicMaterial,MeshDepthMaterial,MeshStandardMaterial,PMREMGenerator,PerspectiveCamera,PlaneGeometry,RGBADepthPacking,Raycaster,SRGBColorSpace,Scene,ShadowMaterial,SphereGeometry,TextureLoader,TubeGeometry,VSMShadowMap,Vector2,Vector3,WebGLRenderer } from 'three';
+export { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';

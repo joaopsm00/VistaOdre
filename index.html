@@ -5,7 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Coleção 01: camiseta oversized em seis cores, só com o O no peito. Entra na lista pra saber primeiro quando sair.">
 <title>Odre · Streetwear cristão</title>
-<link rel="icon" href="img/icone-light.png">
+<link rel="icon" href="img/favicon.png" type="image/png">
+<link rel="preload" href="fonts/archivo-x800-900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/plus-jakarta-sans-400-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="js/three-odre-r170.min.js">
+<link rel="preload" href="img/s1.webp" as="image" fetchpriority="high" crossorigin>
 <meta property="og:title" content="Odre · Streetwear cristão">
 <meta property="og:description" content="Coleção 01: camiseta oversized em seis cores, só com o O no peito. Entra na lista pra saber primeiro quando sair.">
 <meta property="og:type" content="website">
@@ -17,8 +21,6 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Camisetas Odre nas cores areia, vinho e preto, com o O da marca no peito">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
 <style>
 /*
 VOICE: editorial de moda, silencioso e caro; o produto fala.
@@ -27,6 +29,9 @@ PICTURE: cena 3D em tempo real ocupando a tela, título gigante atrás das peça
 COLOUR and TYPE: cinza de estúdio, preto quente, vinho como cor de assinatura. Archivo expandida + Plus Jakarta + gótica da marca.
 LAYOUT: hero em tela cheia; manifesto em faixa vinho; grade da coleção; chamada final; rodapé.
 */
+/* fontes servidas pelo próprio site (latin). Archivo recortada para largura 112–125% e peso 800–900, que é o que a página usa */
+@font-face{font-family:'Archivo';font-style:normal;font-weight:800 900;font-stretch:112% 125%;font-display:swap;src:url(fonts/archivo-x800-900.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/plus-jakarta-sans-400-700.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{--ink:#17110f;--soft:#5d514c;--wine:#4a1712;--wine2:#2d0d0a;--paper:#ece9e5;--line:rgba(23,17,15,.14)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
@@ -125,7 +130,7 @@ footer .logo img{height:30px}
 <section class="hero" aria-label="Coleção 01">
   <div class="top">
     <nav aria-label="Seções"><a href="#manifesto">MANIFESTO</a><a href="#colecao">COLEÇÃO 01</a><a href="#lista">LISTA</a></nav>
-    <a class="logo" href="/"><img src="img/logo.png" alt="Odre" width="110" height="52"></a>
+    <a class="logo" href="/"><img src="img/logo.webp" alt="Odre" width="187" height="88" fetchpriority="high"></a>
     <a class="pill" href="#lista"><i></i>Em breve</a>
   </div>
   <h1 class="word disp">VESTES NOVAS</h1>
@@ -148,7 +153,7 @@ footer .logo img{height:30px}
 
 <section class="mani" id="manifesto">
   <div class="wrap">
-    <div class="k" aria-hidden="true"><img src="img/icone-light.png" alt=""></div>
+    <div class="k" aria-hidden="true"><img src="img/icone-light.png" alt="" width="575" height="604" loading="lazy" decoding="async"></div>
     <div>
       <blockquote>“Ninguém põe vinho novo em odres velhos; do contrário, o vinho romperá os odres; e tanto se perde o vinho como os odres. <em>Mas põe-se vinho novo em odres novos.</em>”<cite>Marcos 2:22</cite></blockquote>
       <p class="lead">Odre é streetwear cristão, e o nome vem desse versículo. A camiseta é lisa de propósito: só o O no peito. Quando perguntarem o que significa, você conta.</p>
@@ -178,18 +183,16 @@ footer .logo img{height:30px}
 
 <footer>
   <div class="wrap">
-    <span class="logo"><img src="img/logo-light.png" alt="Odre" width="76" height="36"></span>
+    <span class="logo"><img src="img/logo-light.webp" alt="Odre" width="128" height="60" loading="lazy" decoding="async"></span>
     <span>Vinho novo. Vestes novas.</span>
     <a href="https://www.instagram.com/vistaodre/">@vistaodre</a>
   </div>
 </footer>
 
-<script type="importmap">
-{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
-</script>
 <script type="module">
-import * as THREE from 'three';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+// three.js r170 recortado só com o que a arara usa (como refazer: tools/three/LEIA.md)
+import * as THREE from './js/three-odre-r170.min.js';
+const { RoomEnvironment } = THREE;
 
 const SHIRTS = [
   { img: 'img/s1.webp', name: 'Vinho', color: 'Oversized · O no peito' },
@@ -219,7 +222,8 @@ const grid = $('grid');
 SHIRTS.forEach((s, i) => {
   const b = document.createElement('button');
   b.className = 'card'; b.type = 'button';
-  b.innerHTML = '<div class="ph"><img alt=""></div><div class="row"><b></b><span></span></div>';
+  b.innerHTML = '<div class="ph"><img alt="" loading="lazy" decoding="async" width="1100" height="1395"></div><div class="row"><b></b><span></span></div>';
+  b.querySelector('img').crossOrigin = 'anonymous'; // mesmo modo do TextureLoader: reaproveita o download da textura
   b.querySelector('img').src = s.img;
   b.querySelector('img').alt = 'Camiseta oversized ' + s.name.toLowerCase() + ' com o O da Odre no peito';
   b.querySelector('b').textContent = s.name;
@@ -484,7 +488,13 @@ function setActive(i) {
 /* ---------- loop ---------- */
 const clock = new THREE.Clock();
 let t = 0;
+let onScreen = true, looping = false;
+new IntersectionObserver(([e]) => {
+  onScreen = e.isIntersecting;
+  if (onScreen && !looping) { looping = true; clock.getDelta(); requestAnimationFrame(frame); }
+}).observe(canvas);
 function frame() {
+  if (!onScreen) { looping = false; return; }
   const dt = Math.min(clock.getDelta(), 1 / 30);
   t += dt;
   const now = performance.now();
@@ -543,6 +553,7 @@ function frame() {
   renderer.render(scene, camera);
   requestAnimationFrame(frame);
 }
+looping = true;
 requestAnimationFrame(frame);
 </script>
 </body>
