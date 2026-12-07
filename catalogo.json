@@ -1,0 +1,17 @@
+{
+  "_LEIA": "Edite aqui os preços, o frete e os tamanhos. O site e o checkout leem este arquivo. vendaAberta=false volta o site para o modo 'Em breve'. Coloque um tamanho em 'esgotados' para bloquear a venda dele naquela cor.",
+  "vendaAberta": true,
+  "precoDeExemplo": true,
+  "preco": 129.90,
+  "frete": 20.00,
+  "maxPorPedido": 5,
+  "tamanhos": ["P", "M", "G", "GG"],
+  "produtos": [
+    { "id": "vinho",     "nome": "Vinho",     "cor": "#5a1a16", "img": "img/s1.webp", "esgotados": [] },
+    { "id": "preto",     "nome": "Preto",     "cor": "#161414", "img": "img/s2.webp", "esgotados": [] },
+    { "id": "off-white", "nome": "Off-white", "cor": "#eeeae2", "img": "img/s3.webp", "esgotados": [] },
+    { "id": "areia",     "nome": "Areia",     "cor": "#cdb89a", "img": "img/s4.webp", "esgotados": [] },
+    { "id": "cinza",     "nome": "Cinza",     "cor": "#8e8c8a", "img": "img/s5.webp", "esgotados": [] },
+    { "id": "cafe",      "nome": "Café",      "cor": "#4a3326", "img": "img/s6.webp", "esgotados": [] }
+  ]
+}
