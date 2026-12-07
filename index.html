@@ -122,9 +122,15 @@ footer .logo img{height:30px}
 .card .buy:hover{background:var(--wine);border-color:var(--wine);color:#f6eee6}
 html:has(dialog[open]){overflow:hidden}
 .sheet{padding:0;border:0;margin:0 0 0 auto;height:100dvh;max-height:none;width:min(460px,100vw);max-width:100vw;background:var(--paper);color:var(--ink);box-shadow:-30px 0 80px rgba(23,17,15,.18)}
-.sheet[open]{animation:shIn .45s cubic-bezier(.2,.8,.2,1)}
-.sheet::backdrop{background:rgba(23,17,15,.42);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
-@keyframes shIn{from{transform:translateX(40px);opacity:0}}
+.sheet[open]{animation:shIn .5s cubic-bezier(.22,1,.36,1) both;will-change:transform}
+.sheet.out{animation:shOut .28s cubic-bezier(.4,0,1,1) both}
+/* sem blur no fundo: desfocar a arara 3D a cada quadro é o que travava a animação */
+.sheet::backdrop{background:rgba(23,17,15,.5);animation:bdIn .4s ease both}
+.sheet.out::backdrop{animation:bdOut .28s ease both}
+@keyframes shIn{from{transform:translate3d(100%,0,0)}}
+@keyframes shOut{to{transform:translate3d(100%,0,0)}}
+@keyframes bdIn{from{opacity:0}}
+@keyframes bdOut{to{opacity:0}}
 .sheet form{display:flex;flex-direction:column;height:100%}
 .sh-h{display:flex;align-items:center;gap:8px;padding:14px 18px;border-bottom:1px solid var(--line)}
 .sh-h small{flex:1;font-size:12px;font-weight:600;color:var(--soft);letter-spacing:.02em}
@@ -195,6 +201,7 @@ html:has(dialog[open]){overflow:hidden}
   .card .buy{width:100%}
   .sheet{margin:auto 0 0;width:100vw;height:auto;max-height:92dvh;border-radius:18px 18px 0 0;box-shadow:0 -20px 60px rgba(23,17,15,.2)}
   .sheet[open]{animation-name:shUp}
+  .sheet.out{animation-name:shDown}
   .sh-b{padding:16px 18px 6px}
   .sh-f{padding-inline:18px}
   .prod{grid-template-columns:92px minmax(0,1fr);margin-bottom:18px}
@@ -203,7 +210,8 @@ html:has(dialog[open]){overflow:hidden}
   .tot{margin-bottom:10px}
   .safe{margin-top:8px}
 }
-@keyframes shUp{from{transform:translateY(60px);opacity:0}
+@keyframes shDown{to{transform:translate3d(0,100%,0)}}
+@keyframes shUp{from{transform:translate3d(0,100%,0)}
 }
 </style>
 </head>
@@ -281,7 +289,7 @@ html:has(dialog[open]){overflow:hidden}
       <div class="prod">
         <div class="th"><img id="bImg" alt="" width="1100" height="1395"></div>
         <div>
-          <h3 class="disp" id="bName">Vinho</h3>
+          <h3 class="disp" id="bName" tabindex="-1" autofocus style="outline:none">Vinho</h3>
           <p>Camiseta oversized · O no peito</p>
           <strong id="bPrice"></strong><em class="ex" id="bEx">valor de exemplo</em>
           <p class="pick" id="bPick" hidden></p>
@@ -432,9 +440,16 @@ function go2(n) {
 }
 $('bMinus').onclick = () => { sel.q = Math.max(1, sel.q - 1); paint(); };
 $('bPlus').onclick = () => { sel.q = Math.min(cat.maxPorPedido || 5, sel.q + 1); paint(); };
-$('bClose').onclick = () => buy.close();
+function closeBuy() {
+  if (!buy.open || buy.classList.contains('out')) return;
+  if (reduce) { buy.close(); return; }
+  buy.classList.add('out');
+  buy.addEventListener('animationend', () => { buy.classList.remove('out'); buy.close(); }, { once: true });
+}
+$('bClose').onclick = closeBuy;
+buy.addEventListener('cancel', (e) => { e.preventDefault(); closeBuy(); });
 $('bBack').onclick = () => go2(1);
-buy.addEventListener('click', (e) => { if (e.target === buy) buy.close(); });
+buy.addEventListener('click', (e) => { if (e.target === buy) closeBuy(); });
 buy.addEventListener('close', () => { if (location.hash === '#comprar') history.replaceState(null, '', location.pathname + location.search); });
 
 // máscaras simples e endereço automático pelo CEP (ViaCEP)
@@ -776,6 +791,8 @@ new IntersectionObserver(([e]) => {
 function frame() {
   if (!onScreen) { looping = false; return; }
   const dt = Math.min(clock.getDelta(), 1 / 30);
+  // gaveta aberta: a arara fica parada (último quadro) e a GPU fica livre para a animação
+  if (buy.open) { requestAnimationFrame(frame); return; }
   t += dt;
   const now = performance.now();
 
