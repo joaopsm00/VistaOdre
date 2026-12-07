@@ -125,7 +125,7 @@ html:has(dialog[open]){overflow:hidden}
 .sheet[open]{animation:shIn .5s cubic-bezier(.22,1,.36,1) both;will-change:transform}
 .sheet.out{animation:shOut .28s cubic-bezier(.4,0,1,1) both}
 /* sem blur no fundo: desfocar a arara 3D a cada quadro é o que travava a animação */
-.sheet::backdrop{background:rgba(23,17,15,.5);animation:bdIn .4s ease both}
+.sheet::backdrop{background:rgba(23,17,15,.32);animation:bdIn .4s ease both}
 .sheet.out::backdrop{animation:bdOut .28s ease both}
 @keyframes shIn{from{transform:translate3d(100%,0,0)}}
 @keyframes shOut{to{transform:translate3d(100%,0,0)}}
@@ -444,7 +444,9 @@ function closeBuy() {
   if (!buy.open || buy.classList.contains('out')) return;
   if (reduce) { buy.close(); return; }
   buy.classList.add('out');
-  buy.addEventListener('animationend', () => { buy.classList.remove('out'); buy.close(); }, { once: true });
+  const done = () => { if (!buy.classList.contains('out')) return; buy.classList.remove('out'); buy.close(); };
+  buy.addEventListener('animationend', done, { once: true });
+  setTimeout(done, 340); // garantia caso o animationend não chegue
 }
 $('bClose').onclick = closeBuy;
 buy.addEventListener('cancel', (e) => { e.preventDefault(); closeBuy(); });
@@ -782,7 +784,7 @@ function setActive(i) {
 
 /* ---------- loop ---------- */
 const clock = new THREE.Clock();
-let t = 0;
+let t = 0, frozen = 0;
 let onScreen = true, looping = false;
 new IntersectionObserver(([e]) => {
   onScreen = e.isIntersecting;
@@ -792,7 +794,11 @@ function frame() {
   if (!onScreen) { looping = false; return; }
   const dt = Math.min(clock.getDelta(), 1 / 30);
   // gaveta aberta: a arara fica parada (último quadro) e a GPU fica livre para a animação
-  if (buy.open) { requestAnimationFrame(frame); return; }
+  if (buy.open) {
+    // redesenha a arara parada de vez em quando: alguns celulares apagam o canvas se ele fica sem desenhar
+    if ((frozen = (frozen + 1) % 12) === 0) renderer.render(scene, camera);
+    requestAnimationFrame(frame); return;
+  }
   t += dt;
   const now = performance.now();
 
