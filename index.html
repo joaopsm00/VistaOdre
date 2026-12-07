@@ -705,6 +705,7 @@ $('play').onclick = () => {
   $('playIcon').innerHTML = playing ? '<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>' : '<path d="M8 5v14l11-7z"/>';
 };
 canvas.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && cat && cat.vendaAberta) { e.preventDefault(); openBuy(((Math.round(target) % N) + N) % N); }
   if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
   if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
 });
@@ -741,7 +742,12 @@ function endDrag(e) {
     ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
     ray.setFromCamera(ndc, camera);
     const hit = ray.intersectObjects(items.filter((x) => x.mesh).map((x) => x.mesh))[0];
-    if (hit) pick(hit.object.userData.index);
+    if (hit) {
+      const i = hit.object.userData.index;
+      pick(i);
+      // loja aberta: tocar na camiseta (sem arrastar) abre a gaveta de compra dela
+      if (cat && cat.vendaAberta) openBuy(i);
+    }
   }
 }
 canvas.addEventListener('pointerup', endDrag);
